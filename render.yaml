@@ -1,0 +1,7 @@
+# Render static site: serves this folder as it is, nothing to build
+services:
+  - type: web
+    name: christmas-tree
+    runtime: static
+    buildCommand: echo "nothing to build"
+    staticPublishPath: .
