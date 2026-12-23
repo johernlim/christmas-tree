@@ -27,12 +27,33 @@ button{border:1px solid #9cc4ff55;background:#0a1a4a88;color:#eaf3ff;border-radi
 button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
 .hint{position:fixed;left:0;right:0;bottom:max(1.2%,env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.1em;color:#bcd6ff;opacity:0;transition:opacity 1.5s;pointer-events:none}
 .hint.on{opacity:.75}
-#gate{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;text-align:center;padding:24px;transition:opacity 1.2s,transform 1.2s;background:radial-gradient(ellipse at center,#0b1f5a55,#02061acc 75%)}
-#gate.gone{opacity:0;transform:scale(1.25);pointer-events:none}
-.seal{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:58px;border:1px solid #bcd9ff88;box-shadow:0 0 30px #4b97ff99,inset 0 0 26px #4b97ff66;animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 60px #7ab8ffcc,inset 0 0 34px #7ab8ff99}}
-#gate h2{font-weight:400;font-size:clamp(24px,6vw,40px);letter-spacing:.14em;text-shadow:0 0 18px #5aa8ff}
-#gate span{font-size:14px;letter-spacing:.3em;color:#bcd6ff}
+/* ---------- 开场：花环、礼物、彩灯 ---------- */
+#gate{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;text-align:center;padding:24px;transition:opacity .9s .5s,transform 1.2s .5s;background:radial-gradient(ellipse 70% 42% at 50% 42%,#ff9a4a26,transparent 70%),radial-gradient(ellipse at center,#0b1f5a55,#02061acc 75%)}
+#gate.gone{opacity:0;transform:scale(1.25);pointer-events:none;visibility:hidden;transition:opacity .9s .5s,transform 1.2s .5s,visibility 0s 1.8s}
+.present{position:relative;flex:none;width:min(260px,68vw,42vh);height:min(260px,68vw,42vh)}
+.present::before{content:'';position:absolute;left:-12%;top:-12%;width:124%;height:124%;border-radius:50%;background:radial-gradient(circle,#ffe3a066 0,#ff9a5a26 42%,transparent 68%);animation:halo 2.6s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.07);opacity:.6}}
+.present .wreath{position:absolute;left:0;top:0;width:100%;height:100%}
+.gift{position:absolute;left:22%;top:20%;width:56%;height:56%;overflow:visible}
+.gift .box{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 2.8s ease-in-out infinite}
+@keyframes wiggle{0%,60%,92%,100%{transform:none}65%{transform:translateY(-4px) rotate(-7deg)}72%{transform:translateY(-6px) rotate(6deg)}79%{transform:translateY(-2px) rotate(-4deg)}86%{transform:rotate(2deg)}}
+.gift .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+.gift .shine{opacity:0;transition:opacity .35s}
+.gone .gift .lid{transform:translate(-12px,-30px) rotate(-22deg)}
+.gone .gift .shine{opacity:1}
+.lights{position:absolute;left:0;top:calc(max(14px,env(safe-area-inset-top)) + 42px);width:100%;height:56px;pointer-events:none}
+.lights svg{width:100%;height:100%;overflow:visible}
+#gate i{position:absolute;width:9px;height:13px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 11px 3px var(--c);animation:twinkle 1.8s ease-in-out infinite}
+#gate i::before{content:'';position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1px;background:#2c6b47}
+@keyframes twinkle{50%{opacity:.35}}
+.present em{position:absolute;left:50%;top:45%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:fly 1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+#gate h2{font-weight:400;font-size:clamp(24px,6vw,40px);letter-spacing:.14em;color:#fff7e4;text-shadow:0 0 20px #ff5a4acc,0 2px 8px #000c}
+.cap{position:relative}
+.cap svg{position:absolute;left:-.46em;top:-.66em;width:1.25em;height:1.25em;transform:rotate(-24deg);filter:drop-shadow(0 1px 2px #0008)}
+#gate .open{font-size:14px;letter-spacing:.3em;padding:9px 19px 9px 25px;border-radius:999px;border:1px solid #ffd98a;background:linear-gradient(#e8334a,#a40d28);color:#fff6e0;box-shadow:0 0 20px #ff4a5c77;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+@media(max-height:500px){.lights{top:0}#gate{gap:8px}}
 @media(max-aspect-ratio:1/1){
  .greeting{right:0;width:100%;text-align:center;bottom:5.5%}
  .greeting h1{font-size:clamp(46px,13vw,88px)}
@@ -47,7 +68,40 @@ button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
 <div class="greeting"><h1>Merry Christmas</h1><p>圣诞快乐 · 2026</p></div>
 <div class="hint">点天空放烟花</div>
 <nav><button id="sound" aria-pressed="true" aria-label="音乐">♪</button><button id="replay">↻ 重播</button></nav>
-<div id="gate" role="button" tabindex="0"><div class="seal">❄</div><h2>圣诞礼物，请签收</h2><span>轻触打开</span></div>
+<div id="gate" role="button" tabindex="0">
+ <div class="lights" aria-hidden="true"></div>
+ <div class="present" aria-hidden="true">
+  <canvas class="wreath" width="520" height="520"></canvas>
+  <svg class="gift" viewBox="0 0 120 120">
+   <defs>
+    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5b68"/><stop offset="1" stop-color="#9a0b25"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#ffc94d"/><stop offset="1" stop-color="#c4840f"/></linearGradient>
+    <radialGradient id="gLight"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd873" stop-opacity=".75"/><stop offset="1" stop-color="#ffd873" stop-opacity="0"/></radialGradient>
+    <pattern id="gDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.7" fill="#fff" opacity=".6"/><circle cx="12" cy="13" r="1.1" fill="#ffd873"/></pattern>
+   </defs>
+   <ellipse cx="60" cy="107" rx="44" ry="6" fill="#000" opacity=".4"/>
+   <g class="box">
+    <rect x="22" y="52" width="76" height="54" rx="4" fill="url(#gRed)"/>
+    <rect x="22" y="52" width="76" height="54" rx="4" fill="url(#gDots)"/>
+    <rect x="52" y="52" width="16" height="54" fill="url(#gGold)"/>
+    <rect x="22" y="52" width="76" height="7" fill="#000" opacity=".28"/>
+    <ellipse class="shine" cx="60" cy="48" rx="52" ry="30" fill="url(#gLight)"/>
+    <g class="lid">
+     <rect x="17" y="37" width="86" height="18" rx="4" fill="url(#gRed)"/>
+     <rect x="19" y="39" width="82" height="3" rx="1.5" fill="#fff" opacity=".25"/>
+     <rect x="52" y="37" width="16" height="18" fill="url(#gGold)"/>
+     <path d="M58 37C46 14 24 16 27 29c2 9 18 9 31 8Z" fill="url(#gGold)" stroke="#9a650a" stroke-width="1.2"/>
+     <path d="M62 37C74 14 96 16 93 29c-2 9-18 9-31 8Z" fill="url(#gGold)" stroke="#9a650a" stroke-width="1.2"/>
+     <path d="M53 33c-7-7-18-10-19-4 1 5 10 6 19 4Z" fill="#9a650a" opacity=".6"/>
+     <path d="M67 33c7-7 18-10 19-4-1 5-10 6-19 4Z" fill="#9a650a" opacity=".6"/>
+     <rect x="52" y="30" width="16" height="11" rx="5" fill="url(#gGold)" stroke="#9a650a" stroke-width="1.2"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <h2><span class="cap">圣<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#e4233b" d="M8 47C10 27 22 9 37 9c11 0 18 7 19 20l-7 2c-2-6-6-8-10-7 5 7 8 15 9 23Z"/><path fill="#b3122a" d="M39 24c4-1 8 1 10 7l-3 1c-2-4-4-6-7-8Z"/><g fill="#fff" stroke="#c9d6ea" stroke-width="1.5"><rect x="4" y="44" width="50" height="14" rx="7"/><circle cx="52" cy="33" r="8"/></g></svg></span>诞礼物，请签收</h2>
+ <span class="open">轻触打开</span>
+</div>
 
 <script>
 'use strict';
@@ -429,7 +483,7 @@ function whistle(dur){if(audio&&soundOn)hiss(audio.currentTime,dur,'bandpass',70
 /* ---------- 布局 ---------- */
 let W,H,dpr,base={x:0,y:0},TH,moon={x:0,y:0,r:40},horizon;
 function layout(){
- W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);strings();
  fx.width=W*dpr;fx.height=H*dpr;bg.width=Math.round(W*Math.min(dpr,1));bg.height=Math.round(H*Math.min(dpr,1));
  if(W<=H){
   const top=Math.max(62,H*.09),bottom=greeting.offsetTop-H*.04;
@@ -444,6 +498,70 @@ function layout(){
  refl.style.top=horizon+'px';refl.style.height=Math.max(1,H-horizon)+'px';refl.width=Math.max(1,Math.round(W*.5));refl.height=Math.max(1,Math.round((H-horizon)*.5));
 }
 
+/* ---------- 开场装饰：彩灯串、花环、打开时的星屑 ---------- */
+const BULBS=['#ff4a5c','#ffd873','#4fe08a','#6cc4ff','#fff1c9'];
+function bulb(box,left,top,i){
+ const b=document.createElement('i');
+ b.style.cssText=`left:${left};top:${top};--c:${BULBS[i%BULBS.length]};animation-delay:${-(i%4)*.45}s`;
+ box.appendChild(b);
+}
+function strings(){
+ const box=$('.lights'),w=innerWidth,n=Math.max(2,Math.round(w/180)),sw=w/n,dip=18;
+ if(box.dataset.w===String(w))return;box.dataset.w=w;
+ let d='',k=0;box.textContent='';
+ for(let s=0;s<n;s++){
+  d+=`M${s*sw} 2q${sw/2} ${dip*2} ${sw} 0`;
+  for(const t of [.14,.38,.62,.86])bulb(box,(s+t)*sw+'px',5+4*dip*t*(1-t)+'px',k++);
+ }
+ box.insertAdjacentHTML('afterbegin',`<svg><path d="${d}" fill="none" stroke="#2c6b47" stroke-width="2"/></svg>`);
+}
+function wreath(){
+ const box=$('.present'),x=$('.wreath').getContext('2d'),C=130,RAD=101;
+ x.scale(2,2);x.lineCap='round';
+ const ring=spread=>{const a=R()*TAU,r=RAD+rnd(-spread,spread);return [C+Math.cos(a)*r,C+Math.sin(a)*r,a]};
+ // 松针：先深后浅
+ ['#0c3f24','#135c31','#1b7a40','#2a9a52','#4cbc6e'].forEach((col,layer)=>{
+  x.strokeStyle=col;x.lineWidth=2.4-layer*.25;x.beginPath();
+  for(let i=0;i<430-layer*60;i++){const [px,py,a]=ring(14-layer*2),d=a+Math.PI/2+rnd(-.95,.95),len=rnd(8,15);x.moveTo(px,py);x.lineTo(px+Math.cos(d)*len,py+Math.sin(d)*len)}
+  x.stroke();
+ });
+ // 雪霜
+ for(let i=0;i<130;i++){const [px,py]=ring(13);x.fillStyle=`rgba(236,246,255,${rnd(.4,.95)})`;x.beginPath();x.arc(px,py,rnd(.6,1.6),0,TAU);x.fill()}
+ // 冬青叶和红果
+ const leaf=(px,py,a)=>{x.save();x.translate(px,py);x.rotate(a);x.fillStyle='#1f8a46';x.beginPath();x.moveTo(0,0);
+  x.quadraticCurveTo(6,-11,11,-6);x.quadraticCurveTo(15,-12,19,-5);x.quadraticCurveTo(23,-6,29,0);
+  x.quadraticCurveTo(23,6,19,5);x.quadraticCurveTo(15,12,11,6);x.quadraticCurveTo(6,11,0,0);x.fill();
+  x.strokeStyle='#9be6ad';x.lineWidth=.9;x.beginPath();x.moveTo(2,0);x.lineTo(25,0);x.stroke();x.restore()};
+ const berry=(px,py,r)=>{const g=x.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r);g.addColorStop(0,'#ffc0c0');g.addColorStop(.35,'#e8243f');g.addColorStop(1,'#7a0719');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()};
+ for(const a of [-2.36,-.79,.72,2.42]){
+  const px=C+Math.cos(a)*RAD,py=C+Math.sin(a)*RAD;
+  leaf(px,py,a+Math.PI/2-.3);leaf(px,py,a-Math.PI/2+.3);
+  berry(px-5,py+2,6.5);berry(px+5,py+2,6);berry(px,py-5,6);
+ }
+ // 底部红丝带蝴蝶结
+ const by=C+RAD-2;x.fillStyle='#d61f3a';x.strokeStyle='#ff8f8f';x.lineWidth=1;
+ for(const s of [-1,1]){
+  x.beginPath();x.moveTo(C,by);x.lineTo(C+s*23,by+25);x.lineTo(C+s*14,by+22);x.lineTo(C+s*9,by+29);x.closePath();x.fill();
+  x.beginPath();x.moveTo(C,by);x.bezierCurveTo(C+s*14,by-21,C+s*36,by-13,C+s*30,by);x.bezierCurveTo(C+s*36,by+13,C+s*14,by+15,C,by);x.fill();x.stroke();
+ }
+ x.beginPath();x.arc(C,by,6.5,0,TAU);x.fill();x.stroke();
+ // 花环上的小灯
+ for(let k=0;k<12;k++){
+  if(k===6)continue;
+  const a=-Math.PI/2+k*TAU/12+.13,r=RAD+(k%2?8:-7);
+  bulb(box,(C+Math.cos(a)*r)/2.6+'%',`calc(${(C+Math.sin(a)*r)/2.6}% - 6px)`,k);
+ }
+}
+function pop(){
+ const box=$('.present');
+ for(let i=0;i<48;i++){
+  const a=-Math.PI/2+rnd(-1.7,1.7),d=rnd(60,210),e=document.createElement('em');
+  e.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--c:${BULBS[i%BULBS.length]};animation-duration:${rnd(.7,1.3)}s`;
+  box.appendChild(e);
+ }
+}
+wreath();
+
 /* ---------- 时间线 ---------- */
 let t0=null,starDone=false,rot=0,nextFire=0,nextFinale=0,last=performance.now(),dust=0,queue=[];
 const now=()=>performance.now()/1000;
@@ -453,7 +571,7 @@ function begin(){
 }
 function open(){
  if(gate.classList.contains('gone'))return;
- gate.classList.add('gone');startAudio();begin();
+ gate.classList.add('gone');pop();startAudio();begin();
 }
 gate.addEventListener('click',open);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 $('#replay').onclick=()=>{if(!gate.classList.contains('gone'))return open();begin();if(soundOn&&audio)audio.resume()};
